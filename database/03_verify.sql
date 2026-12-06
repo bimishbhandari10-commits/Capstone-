@@ -1,0 +1,10 @@
+USE smartcare;
+SHOW TABLES;
+SELECT role_id, role_name FROM roles ORDER BY role_id;
+SELECT user_id, name, active FROM users ORDER BY user_id;
+SELECT s.slot_id,s.start_at,s.end_at,IF(r.slot_id IS NULL,'UNRESERVED','RESERVED') AS reservation_status FROM slots s LEFT JOIN reservations r ON r.slot_id=s.slot_id;
+SELECT appointment_id,patient_id,slot_id,status FROM appointments;
+SELECT * FROM queue;
+SELECT * FROM notifications;
+SHOW CREATE TABLE reservations;
+SHOW CREATE TABLE queue;
